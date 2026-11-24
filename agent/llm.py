@@ -29,12 +29,16 @@ class DelayInfo(BaseModel):
 def get_llm():
     if os.getenv("DEMO_MODE", "false").lower() == "true":
         return None
-    if not (os.getenv("OPENAI_API_KEY") or os.getenv("ANTHROPIC_API_KEY")):
-        return None
     from langchain.chat_models import init_chat_model
-    model = os.getenv("LLM_MODEL") or ("openai:gpt-4o-mini" if os.getenv("OPENAI_API_KEY") else "anthropic:claude-haiku-4-5")
+    if os.getenv("GOOGLE_API_KEY"):
+        model = os.getenv("LLM_MODEL", "google_genai:gemini-2.5-flash")
+    elif os.getenv("OPENAI_API_KEY"):
+        model = os.getenv("LLM_MODEL", "openai:gpt-4o-mini")
+    elif os.getenv("ANTHROPIC_API_KEY"):
+        model = os.getenv("LLM_MODEL", "anthropic:claude-haiku-4-5")
+    else:
+        return None
     return init_chat_model(model, temperature=0)
-
 
 def clean(text: str) -> str:
     """브랜드 금지어가 들어가면 부드러운 말로 바꾼다."""
