@@ -38,7 +38,7 @@ def get_llm():
         model = os.getenv("LLM_MODEL", "anthropic:claude-haiku-4-5")
     else:
         return None
-    return init_chat_model(model, temperature=0)
+    return init_chat_model(model, temperature=0, timeout=30, max_retries=1)
 
 def clean(text: str) -> str:
     """브랜드 금지어가 들어가면 부드러운 말로 바꾼다."""
