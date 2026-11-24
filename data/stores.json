@@ -1,0 +1,274 @@
+[
+  {
+    "store_id": "S01",
+    "store_name": "모닝카페 여의도역 3번 출구점",
+    "station": "여의도",
+    "exit": "3",
+    "open": "07:00",
+    "close": "20:00",
+    "menu": [
+      {
+        "menu_id": "M01",
+        "menu_name": "에그 샌드위치 + 아메리카노",
+        "price_krw": 7200,
+        "prep_min": 4,
+        "eat_time_min": 8,
+        "walkable": false,
+        "protein_g": 14,
+        "sugar_g": 5,
+        "tags": [
+          "든든"
+        ]
+      },
+      {
+        "menu_id": "M02",
+        "menu_name": "햄치즈 토스트 + 라떼",
+        "price_krw": 6800,
+        "prep_min": 4,
+        "eat_time_min": 7,
+        "walkable": false,
+        "protein_g": 13,
+        "sugar_g": 8,
+        "tags": [
+          "든든",
+          "따뜻"
+        ]
+      },
+      {
+        "menu_id": "M03",
+        "menu_name": "그릭요거트 + 바나나",
+        "price_krw": 6500,
+        "prep_min": 2,
+        "eat_time_min": 3,
+        "walkable": true,
+        "protein_g": 12,
+        "sugar_g": 14,
+        "tags": [
+          "가벼움"
+        ]
+      },
+      {
+        "menu_id": "M04",
+        "menu_name": "에그 브리또",
+        "price_krw": 5200,
+        "prep_min": 3,
+        "eat_time_min": 4,
+        "walkable": true,
+        "protein_g": 13,
+        "sugar_g": 3,
+        "tags": [
+          "든든",
+          "단백질"
+        ]
+      },
+      {
+        "menu_id": "M05",
+        "menu_name": "바나나 + 두유",
+        "price_krw": 3800,
+        "prep_min": 1,
+        "eat_time_min": 2,
+        "walkable": true,
+        "protein_g": 7,
+        "sugar_g": 18,
+        "tags": [
+          "가벼움"
+        ]
+      },
+      {
+        "menu_id": "M06",
+        "menu_name": "단호박 수프 + 모닝빵",
+        "price_krw": 6200,
+        "prep_min": 3,
+        "eat_time_min": 9,
+        "walkable": false,
+        "protein_g": 6,
+        "sugar_g": 9,
+        "tags": [
+          "따뜻"
+        ]
+      },
+      {
+        "menu_id": "M07",
+        "menu_name": "닭가슴살 샐러드볼 + 라떼",
+        "price_krw": 9800,
+        "prep_min": 5,
+        "eat_time_min": 15,
+        "walkable": false,
+        "protein_g": 28,
+        "sugar_g": 9,
+        "tags": [
+          "든든",
+          "단백질"
+        ]
+      },
+      {
+        "menu_id": "M08",
+        "menu_name": "프로틴 쉐이크",
+        "price_krw": 4500,
+        "prep_min": 2,
+        "eat_time_min": 2,
+        "walkable": true,
+        "protein_g": 20,
+        "sugar_g": 6,
+        "tags": [
+          "단백질",
+          "가벼움"
+        ]
+      }
+    ]
+  },
+  {
+    "store_id": "S02",
+    "store_name": "그린볼 강남역 11번 출구점",
+    "station": "강남",
+    "exit": "11",
+    "open": "07:30",
+    "close": "21:00",
+    "menu": [
+      {
+        "menu_id": "M11",
+        "menu_name": "퀴노아 샐러드볼",
+        "price_krw": 8900,
+        "prep_min": 5,
+        "eat_time_min": 12,
+        "walkable": false,
+        "protein_g": 18,
+        "sugar_g": 6,
+        "tags": [
+          "든든",
+          "단백질"
+        ]
+      },
+      {
+        "menu_id": "M12",
+        "menu_name": "통밀 베이글 + 크림치즈",
+        "price_krw": 4800,
+        "prep_min": 2,
+        "eat_time_min": 5,
+        "walkable": true,
+        "protein_g": 9,
+        "sugar_g": 7,
+        "tags": [
+          "가벼움"
+        ]
+      },
+      {
+        "menu_id": "M13",
+        "menu_name": "따뜻한 오트밀 + 견과",
+        "price_krw": 5900,
+        "prep_min": 3,
+        "eat_time_min": 8,
+        "walkable": false,
+        "protein_g": 10,
+        "sugar_g": 8,
+        "tags": [
+          "따뜻",
+          "든든"
+        ]
+      },
+      {
+        "menu_id": "M14",
+        "menu_name": "두부 김밥 한 줄",
+        "price_krw": 3900,
+        "prep_min": 2,
+        "eat_time_min": 4,
+        "walkable": true,
+        "protein_g": 11,
+        "sugar_g": 3,
+        "tags": [
+          "든든"
+        ]
+      },
+      {
+        "menu_id": "M15",
+        "menu_name": "삶은 달걀 2알 + 두유",
+        "price_krw": 3300,
+        "prep_min": 1,
+        "eat_time_min": 2,
+        "walkable": true,
+        "protein_g": 15,
+        "sugar_g": 6,
+        "tags": [
+          "가벼움",
+          "단백질"
+        ]
+      }
+    ]
+  },
+  {
+    "store_id": "S03",
+    "store_name": "아침빵집 신림역 4번 출구점",
+    "station": "신림",
+    "exit": "4",
+    "open": "07:00",
+    "close": "19:00",
+    "menu": [
+      {
+        "menu_id": "M21",
+        "menu_name": "소시지 롤 + 우유",
+        "price_krw": 4300,
+        "prep_min": 2,
+        "eat_time_min": 4,
+        "walkable": true,
+        "protein_g": 10,
+        "sugar_g": 9,
+        "tags": [
+          "든든"
+        ]
+      },
+      {
+        "menu_id": "M22",
+        "menu_name": "고구마 스틱 + 두유",
+        "price_krw": 3500,
+        "prep_min": 1,
+        "eat_time_min": 3,
+        "walkable": true,
+        "protein_g": 6,
+        "sugar_g": 15,
+        "tags": [
+          "가벼움"
+        ]
+      },
+      {
+        "menu_id": "M23",
+        "menu_name": "치킨 랩",
+        "price_krw": 5600,
+        "prep_min": 3,
+        "eat_time_min": 5,
+        "walkable": true,
+        "protein_g": 17,
+        "sugar_g": 4,
+        "tags": [
+          "든든",
+          "단백질"
+        ]
+      },
+      {
+        "menu_id": "M24",
+        "menu_name": "따뜻한 감자 수프",
+        "price_krw": 4900,
+        "prep_min": 3,
+        "eat_time_min": 8,
+        "walkable": false,
+        "protein_g": 5,
+        "sugar_g": 6,
+        "tags": [
+          "따뜻"
+        ]
+      },
+      {
+        "menu_id": "M25",
+        "menu_name": "바나나 + 우유",
+        "price_krw": 2900,
+        "prep_min": 1,
+        "eat_time_min": 2,
+        "walkable": true,
+        "protein_g": 8,
+        "sugar_g": 16,
+        "tags": [
+          "가벼움"
+        ]
+      }
+    ]
+  }
+]

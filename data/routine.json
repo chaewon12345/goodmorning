@@ -1,0 +1,72 @@
+{
+  "u1": {
+    "persona": "정시 출근 직장인",
+    "wake_at": "07:10",
+    "depart_at": "08:15",
+    "line": "5호선",
+    "from_station": "까치산",
+    "to_station": "여의도",
+    "walk_home_min": 7,
+    "ride_min": 18,
+    "walk_to_store_min": 4,
+    "store_id": "S01",
+    "budget_krw": 8000,
+    "first_event_default": "09:00",
+    "favorites": {
+      "M01": 4,
+      "M03": 3,
+      "M04": 2,
+      "M02": 1
+    },
+    "weekday_pref": {
+      "0": "M01",
+      "4": "M02"
+    }
+  },
+  "u2": {
+    "persona": "유연근무 직장인",
+    "wake_at": "07:40",
+    "depart_at": "08:50",
+    "line": "9호선",
+    "from_station": "가양",
+    "to_station": "여의도",
+    "walk_home_min": 6,
+    "ride_min": 15,
+    "walk_to_store_min": 5,
+    "store_id": "S01",
+    "budget_krw": 10000,
+    "first_event_default": "10:00",
+    "favorites": {
+      "M07": 3,
+      "M08": 3,
+      "M04": 2,
+      "M06": 1
+    },
+    "weekday_pref": {
+      "2": "M07"
+    }
+  },
+  "u3": {
+    "persona": "대학생 (요일별 시간표)",
+    "wake_at": "07:30",
+    "depart_at": "08:20",
+    "line": "2호선",
+    "from_station": "신림",
+    "to_station": "강남",
+    "walk_home_min": 5,
+    "ride_min": 22,
+    "walk_to_store_min": 3,
+    "store_id": "S02",
+    "budget_krw": 7000,
+    "first_event_default": "09:00",
+    "favorites": {
+      "M14": 4,
+      "M12": 3,
+      "M13": 2
+    },
+    "weekday_pref": {
+      "1": "M13",
+      "3": "M13"
+    }
+  }
+}

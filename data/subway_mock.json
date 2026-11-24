@@ -1,0 +1,14 @@
+{
+  "normal": {
+    "notice_text": "",
+    "delay_min": 0
+  },
+  "delay_5": {
+    "notice_text": "[5호선] 신호장애로 열차 운행이 약 5분 지연되고 있습니다.",
+    "delay_min": 5
+  },
+  "delay_15": {
+    "notice_text": "[5호선] 차량 고장으로 열차가 약 15분 지연 운행 중입니다 (7시 50분 기준)",
+    "delay_min": 15
+  }
+}

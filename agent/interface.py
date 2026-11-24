@@ -20,7 +20,6 @@ try:  # .env 의 OPENAI_API_KEY, AGENT_MODE 등을 환경변수로 불러오기
 except ImportError:
     pass
 
-USER_LINE = "2호선"  # TODO: routine.json 에서 사용자별로 읽기
 
 if os.getenv("AGENT_MODE", "graph").lower() == "stub":
     from agent.interface_stub import on_delay, resume, start  # noqa: F401,E402
@@ -67,7 +66,9 @@ else:
         if found is None:
             return AgentReply(thread_id="unknown", step="error", message="주문을 찾지 못했어요.", options=["다시 시도"])
         order, tid = found
-        info = llm.parse_delay(notice_text, USER_LINE)
+        from agent.tools import get_routine
+        user_line = get_routine(tid.split(":")[0])["line"]
+        info = llm.parse_delay(notice_text, user_line)
         if not info.affects_user or info.delay_min <= 0:
             return AgentReply(thread_id=tid, step="replanned", order=order,
                               message="타시는 노선에는 영향이 없어서 시간은 그대로예요.")

@@ -128,7 +128,7 @@ def resume(thread_id: str, answer: str, free_text: str | None = None) -> AgentRe
                       options=["다시 시도"], reason=f"알 수 없는 답: stage={stage}, answer={answer}")
 
 
-_DELAY_RE = re.compile(r"(?<!시 )(\d+)\s*분")  # "7시 30분" 같은 시각은 제외
+_DELAY_RE = re.compile(r"(?<![\d])(?<!시 )(\d+)\s*분")  # "7시 30분" 같은 시각은 제외
 
 
 def on_delay(order_id: str, notice_text: str) -> AgentReply:

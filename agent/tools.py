@@ -47,17 +47,40 @@ def menu_index() -> dict[str, dict]:
 
 
 # --------------------------------------------------------------------------- 오늘 상황
+def _load_json(name: str) -> dict:
+    p = ROOT / "data" / name
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def get_routine(user_id: str) -> dict:
+    """data/routine.json 의 사용자 루틴. 없으면 기본값."""
+    r = _load_json("routine.json").get(user_id, {})
+    return {"wake_at": r.get("wake_at", "07:10"), "depart_at": r.get("depart_at", "08:15"),
+            "line": r.get("line", "5호선"), "store_id": r.get("store_id", "S01"),
+            "walk_home_min": r.get("walk_home_min", WALK_HOME_MIN), "ride_min": r.get("ride_min", RIDE_MIN),
+            "walk_to_store_min": r.get("walk_to_store_min", WALK_STORE_MIN),
+            "budget_krw": r.get("budget_krw", BUDGET_KRW)}
+
+
 def get_today_context(user_id: str, date: str, woke_at: str | None) -> dict:
-    """알람(기상 시각)·캘린더로 오늘 출발 시각과 '집에서 먹을 수 있는 여유 시간'을 계산.
-    TODO(calendar): data/calendar_mock.json 을 읽어 첫 일정·외근을 반영."""
-    woke = _parse_time(date, woke_at or "07:10")
-    depart = _parse_time(date, "08:15")
+    """루틴 + 캘린더(알람·첫 일정)로 오늘 출발 시각과 '집에서 먹을 수 있는 여유 시간'을 계산."""
+    r = get_routine(user_id)
+    cal = _load_json("calendar_mock.json").get(user_id, {}).get(date, {})
+    woke = _parse_time(date, woke_at or cal.get("alarm") or r["wake_at"])
+    depart = _parse_time(date, r["depart_at"])
+    travel = r["walk_home_min"] + r["ride_min"] + r["walk_to_store_min"]
+    event = cal.get("first_event")
+    if event:  # 첫 일정 10분 전에는 도착하도록 출발을 당김 (늦출 수는 없음)
+        latest = _parse_time(date, event["at"]) - timedelta(minutes=travel + 10)
+        depart = min(depart, latest)
     available = int((depart - woke).total_seconds() // 60) - GETTING_READY_MIN
     return {
         "user_id": user_id, "date": date,
         "woke_at": woke.isoformat(), "depart_at": depart.isoformat(),
         "available_min": max(available, 0),
-        "walk_min": WALK_HOME_MIN + WALK_STORE_MIN,
+        "line": r["line"], "store_id": r["store_id"], "budget_krw": r["budget_krw"],
+        "walk_home_min": r["walk_home_min"], "ride_min": r["ride_min"], "walk_to_store_min": r["walk_to_store_min"],
+        "first_event": event, "note": cal.get("note"),
     }
 
 
@@ -69,10 +92,8 @@ def _parse_time(date: str, value: str) -> datetime:
 
 
 def fits_time(menu: dict, available_min: int) -> bool:
-    """여유 시간 조건: 5분 미만이면 걸으며 먹는 메뉴만, 그 외에는 먹는 시간이 여유 안에 들어와야 함."""
-    if available_min < 5:
-        return bool(menu["walkable"])
-    return menu["eat_time_min"] <= available_min
+    """여유 시간 조건: 먹는 시간이 여유 안에 들어오고, 5분 미만이면 걸으며 먹는 메뉴만 (ml/menu_ranker.py와 동일)."""
+    return menu["eat_time_min"] <= available_min and (available_min >= 5 or bool(menu["walkable"]))
 
 
 # --------------------------------------------------------------------------- 메뉴 랭킹
@@ -104,7 +125,8 @@ def plan_pickup(today: dict, menu_id: str, delay_min: int = 0) -> dict:
     """OrderPlan 에 들어갈 시간 필드 계산 (승인 전, order_id 없음)."""
     m = menu_index()[menu_id]
     depart = datetime.fromisoformat(today["depart_at"])
-    arrival = depart + timedelta(minutes=WALK_HOME_MIN + RIDE_MIN + delay_min + WALK_STORE_MIN)
+    arrival = depart + timedelta(minutes=today.get("walk_home_min", WALK_HOME_MIN) + today.get("ride_min", RIDE_MIN)
+                                 + delay_min + today.get("walk_to_store_min", WALK_STORE_MIN))
     wait = predict_wait_min(m["store_id"], arrival, [menu_id])
     ready = arrival - timedelta(minutes=SAFETY_MARGIN_MIN)
     return {
@@ -121,8 +143,9 @@ def guardrail(plan: dict, today: dict) -> str | None:
     m = menu_index().get(plan["menu_id"])
     if m is None:
         return "메뉴 정보를 찾지 못했어요."
-    if plan["price_krw"] > BUDGET_KRW:
-        return f"오늘 메뉴가 평소 한도({BUDGET_KRW:,}원)보다 조금 비싸요."
+    budget = today.get("budget_krw", BUDGET_KRW)
+    if plan["price_krw"] > budget:
+        return f"오늘 메뉴가 평소 한도({budget:,}원)보다 조금 비싸요."
     if not fits_time(m, today["available_min"]):
         return "오늘 여유 시간보다 먹는 데 오래 걸리는 메뉴예요."
     return None

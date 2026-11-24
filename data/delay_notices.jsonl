@@ -1,0 +1,20 @@
+{"text": "[신분당선] 신호장애로 열차 운행이 약 12분 지연되고 있습니다.", "user_line": "5호선", "label": {"line": "신분당선", "section": null, "delay_min": 12, "affects_user": false}}
+{"text": "[안내] 2호선 승객 안전 조치로 3분 내외 지연이 예상됩니다. 이용에 참고 바랍니다.", "user_line": "9호선", "label": {"line": "2호선", "section": null, "delay_min": 3, "affects_user": false}}
+{"text": "[안내] 2호선 승객 안전 조치로 5분 내외 지연이 예상됩니다. 이용에 참고 바랍니다.", "user_line": "2호선", "label": {"line": "2호선", "section": null, "delay_min": 5, "affects_user": true}}
+{"text": "[2호선] 신호장애로 열차 운행이 약 10분 지연되고 있습니다.", "user_line": "2호선", "label": {"line": "2호선", "section": null, "delay_min": 10, "affects_user": true}}
+{"text": "(7시 30분 현재) 9호선 서행 운행 중, 도착이 20분 정도 지연됩니다.", "user_line": "9호선", "label": {"line": "9호선", "section": null, "delay_min": 20, "affects_user": true}}
+{"text": "신분당선 하행 출입문 고장 조치로 열차가 최대 12분 지연 운행 중입니다.", "user_line": "9호선", "label": {"line": "신분당선", "section": null, "delay_min": 12, "affects_user": false}}
+{"text": "(7시 45분 현재) 2호선 서행 운행 중, 도착이 20분 정도 지연됩니다.", "user_line": "5호선", "label": {"line": "2호선", "section": null, "delay_min": 20, "affects_user": false}}
+{"text": "5호선 상행선 열차가 차량 고장으로 20분가량 늦어지고 있습니다 (7시 30분 기준)", "user_line": "5호선", "label": {"line": "5호선", "section": null, "delay_min": 20, "affects_user": true}}
+{"text": "9호선 하행 출입문 고장 조치로 열차가 최대 12분 지연 운행 중입니다.", "user_line": "9호선", "label": {"line": "9호선", "section": null, "delay_min": 12, "affects_user": true}}
+{"text": "신분당선 상행선 열차가 차량 고장으로 15분가량 늦어지고 있습니다 (7시 45분 기준)", "user_line": "5호선", "label": {"line": "신분당선", "section": null, "delay_min": 15, "affects_user": false}}
+{"text": "2호선 상행선 열차가 차량 고장으로 7분가량 늦어지고 있습니다 (7시 30분 기준)", "user_line": "2호선", "label": {"line": "2호선", "section": null, "delay_min": 7, "affects_user": true}}
+{"text": "(8시 10분 현재) 2호선 서행 운행 중, 도착이 3분 정도 지연됩니다.", "user_line": "5호선", "label": {"line": "2호선", "section": null, "delay_min": 3, "affects_user": false}}
+{"text": "[9호선] 신호장애로 열차 운행이 약 5분 지연되고 있습니다.", "user_line": "5호선", "label": {"line": "9호선", "section": null, "delay_min": 5, "affects_user": false}}
+{"text": "[안내] 5호선 승객 안전 조치로 5분 내외 지연이 예상됩니다. 이용에 참고 바랍니다.", "user_line": "5호선", "label": {"line": "5호선", "section": null, "delay_min": 5, "affects_user": true}}
+{"text": "9호선 하행 출입문 고장 조치로 열차가 최대 20분 지연 운행 중입니다.", "user_line": "2호선", "label": {"line": "9호선", "section": null, "delay_min": 20, "affects_user": false}}
+{"text": "9호선 상행선 열차가 차량 고장으로 10분가량 늦어지고 있습니다 (7시 30분 기준)", "user_line": "9호선", "label": {"line": "9호선", "section": null, "delay_min": 10, "affects_user": true}}
+{"text": "[5호선] 신호장애로 열차 운행이 약 10분 지연되고 있습니다.", "user_line": "9호선", "label": {"line": "5호선", "section": null, "delay_min": 10, "affects_user": false}}
+{"text": "(7시 30분 현재) 신분당선 서행 운행 중, 도착이 15분 정도 지연됩니다.", "user_line": "5호선", "label": {"line": "신분당선", "section": null, "delay_min": 15, "affects_user": false}}
+{"text": "2호선 강남역 엘리베이터 점검 안내 (07시 30분~09시 00분)", "user_line": "2호선", "label": {"line": "2호선", "section": null, "delay_min": 0, "affects_user": false}}
+{"text": "[5호선] 08시 15분부터 열차 운행이 정상화되었습니다.", "user_line": "5호선", "label": {"line": "5호선", "section": null, "delay_min": 0, "affects_user": false}}

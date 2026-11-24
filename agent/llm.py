@@ -27,18 +27,21 @@ class DelayInfo(BaseModel):
 
 @lru_cache
 def get_llm():
+    """GOOGLE_API_KEY > OPENAI_API_KEY > ANTHROPIC_API_KEY 순서로 사용. 모델은 .env 의 LLM_MODEL 로 변경."""
     if os.getenv("DEMO_MODE", "false").lower() == "true":
         return None
     from langchain.chat_models import init_chat_model
     if os.getenv("GOOGLE_API_KEY"):
-        model = os.getenv("LLM_MODEL", "google_genai:gemini-2.5-flash")
+        model = os.getenv("LLM_MODEL", "google_genai:gemini-3.8-flash")
     elif os.getenv("OPENAI_API_KEY"):
         model = os.getenv("LLM_MODEL", "openai:gpt-4o-mini")
     elif os.getenv("ANTHROPIC_API_KEY"):
         model = os.getenv("LLM_MODEL", "anthropic:claude-haiku-4-5")
     else:
         return None
-    return init_chat_model(model, temperature=0, timeout=30, max_retries=1)
+    # 20초 안에 답이 없으면 포기하고 규칙 기반으로 넘어감 (데모 중 멈춤 방지)
+    return init_chat_model(model, temperature=0, timeout=20, max_retries=1)
+
 
 def clean(text: str) -> str:
     """브랜드 금지어가 들어가면 부드러운 말로 바꾼다."""
@@ -64,7 +67,7 @@ def pick_menu(free_text: str, candidates: list[dict]) -> MenuPick:
                 pick.reason = clean(pick.reason)
                 return pick
         except Exception as e:  # 네트워크·형식 오류 → 대체 로직
-            print(f"[llm] pick_menu 실패, 규칙으로 대체: {type(e).__name__}")
+            print(f"[llm] pick_menu 실패, 규칙으로 대체: {type(e).__name__}: {str(e)[:150]}")
     return _pick_by_rule(free_text, candidates)
 
 
@@ -81,7 +84,7 @@ def _pick_by_rule(free_text: str, candidates: list[dict]) -> MenuPick:
 
 
 # --------------------------------------------------------------------------- 2. 지연 공지 해석
-_DELAY_RE = re.compile(r"(?<!시 )(\d+)\s*분")
+_DELAY_RE = re.compile(r"(?<![\d])(?<!시 )(\d+)\s*분")
 _LINE_RE = re.compile(r"(\d+)\s*호선|(신분당선|경의중앙선|공항철도|수인분당선)")
 
 
@@ -93,7 +96,7 @@ def parse_delay(text: str, user_line: str) -> DelayInfo:
                       f"사용자가 타는 노선: {user_line}\n공지: {text}")
             return llm.with_structured_output(DelayInfo).invoke(prompt)
         except Exception as e:
-            print(f"[llm] parse_delay 실패, 규칙으로 대체: {type(e).__name__}")
+            print(f"[llm] parse_delay 실패, 규칙으로 대체: {type(e).__name__}: {str(e)[:150]}")
     m = _LINE_RE.search(text)
     line = (f"{m.group(1)}호선" if m and m.group(1) else (m.group(2) if m else user_line))
     d = _DELAY_RE.search(text)
