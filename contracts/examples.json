@@ -1,0 +1,61 @@
+{
+  "ask_breakfast": {
+    "thread_id": "user001:2026-11-25",
+    "step": "ask_breakfast",
+    "message": "좋은 아침이에요! 오늘 아침 어떻게 할까요?",
+    "options": [
+      "평소대로",
+      "오늘은 다르게",
+      "건너뛸래요"
+    ],
+    "order": null,
+    "reason": null
+  },
+  "need_confirm": {
+    "thread_id": "user001:2026-11-25",
+    "step": "need_confirm",
+    "message": "오늘 메뉴가 평소 한도보다 조금 비싸요. 그래도 주문할까요?",
+    "options": [
+      "주문할게요",
+      "그만둘게요"
+    ],
+    "order": {
+      "order_id": null,
+      "menu_id": "M03",
+      "menu_name": "그릭요거트 + 바나나",
+      "store_id": "S01",
+      "store_name": "모닝카페 여의도역 3번 출구점",
+      "price_krw": 6500,
+      "arrival_at": "2026-11-25T08:47:00+09:00",
+      "prep_start_at": "2026-11-25T08:43:00+09:00",
+      "ready_at": "2026-11-25T08:46:00+09:00",
+      "pickup_at": "2026-11-25T08:47:00+09:00",
+      "wait_min": 3.0,
+      "safety_margin_min": 1.0,
+      "status": "proposed"
+    },
+    "reason": "든든한 메뉴를 원하셔서 골랐어요."
+  },
+  "ordered": {
+    "thread_id": "user001:2026-11-25",
+    "step": "ordered",
+    "message": "8:47 모닝카페 여의도역 3번 출구점에서 받으세요.",
+    "options": [],
+    "order": {
+      "order_id": "1001",
+      "menu_id": "M03",
+      "menu_name": "그릭요거트 + 바나나",
+      "store_id": "S01",
+      "store_name": "모닝카페 여의도역 3번 출구점",
+      "price_krw": 6500,
+      "arrival_at": "2026-11-25T08:47:00+09:00",
+      "prep_start_at": "2026-11-25T08:43:00+09:00",
+      "ready_at": "2026-11-25T08:46:00+09:00",
+      "pickup_at": "2026-11-25T08:47:00+09:00",
+      "wait_min": 3.0,
+      "safety_margin_min": 1.0,
+      "status": "placed"
+    },
+    "reason": "여유가 3분이라 걸으면서 드시기 좋은 메뉴로 골랐어요."
+  }
+}

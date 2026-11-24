@@ -1,0 +1,172 @@
+{
+  "$defs": {
+    "OrderPlan": {
+      "description": "주문 한 건. 화면에 보여줄 정보 + 픽업 시각 계산 결과.",
+      "properties": {
+        "order_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "승인 전 null",
+          "title": "Order Id"
+        },
+        "menu_id": {
+          "title": "Menu Id",
+          "type": "string"
+        },
+        "menu_name": {
+          "title": "Menu Name",
+          "type": "string"
+        },
+        "store_id": {
+          "title": "Store Id",
+          "type": "string"
+        },
+        "store_name": {
+          "title": "Store Name",
+          "type": "string"
+        },
+        "price_krw": {
+          "minimum": 0,
+          "title": "Price Krw",
+          "type": "integer"
+        },
+        "arrival_at": {
+          "description": "사용자가 매장에 도착할 예정 시각",
+          "format": "date-time",
+          "title": "Arrival At",
+          "type": "string"
+        },
+        "prep_start_at": {
+          "description": "매장이 제조를 시작할 시각",
+          "format": "date-time",
+          "title": "Prep Start At",
+          "type": "string"
+        },
+        "ready_at": {
+          "description": "음식 완성 예정 시각",
+          "format": "date-time",
+          "title": "Ready At",
+          "type": "string"
+        },
+        "pickup_at": {
+          "description": "사용자에게 안내하는 픽업 시각",
+          "format": "date-time",
+          "title": "Pickup At",
+          "type": "string"
+        },
+        "wait_min": {
+          "description": "예측 대기 + 제조 시간(분)",
+          "minimum": 0,
+          "title": "Wait Min",
+          "type": "number"
+        },
+        "safety_margin_min": {
+          "description": "여유 시간(분), 기본 1",
+          "minimum": 0,
+          "title": "Safety Margin Min",
+          "type": "number"
+        },
+        "status": {
+          "default": "proposed",
+          "enum": [
+            "proposed",
+            "placed",
+            "preparing",
+            "ready",
+            "picked_up",
+            "cancelled"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "menu_id",
+        "menu_name",
+        "store_id",
+        "store_name",
+        "price_krw",
+        "arrival_at",
+        "prep_start_at",
+        "ready_at",
+        "pickup_at",
+        "wait_min",
+        "safety_margin_min"
+      ],
+      "title": "OrderPlan",
+      "type": "object"
+    }
+  },
+  "description": "에이전트가 돌려주는 답. 프론트는 step 값만 보고 화면을 정한다.",
+  "properties": {
+    "thread_id": {
+      "description": "\"{user_id}:{date}\" 예: \"user001:2026-11-25\"",
+      "title": "Thread Id",
+      "type": "string"
+    },
+    "step": {
+      "enum": [
+        "ask_breakfast",
+        "ask_followup",
+        "need_confirm",
+        "ordered",
+        "replanned",
+        "skipped",
+        "error"
+      ],
+      "title": "Step",
+      "type": "string"
+    },
+    "message": {
+      "description": "화면에 그대로 띄울 문장 (해요체)",
+      "title": "Message",
+      "type": "string"
+    },
+    "options": {
+      "description": "버튼 글자. 누른 글자를 그대로 answer로 보낸다",
+      "items": {
+        "type": "string"
+      },
+      "title": "Options",
+      "type": "array"
+    },
+    "order": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/OrderPlan"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "추천·변경 이유 한 줄",
+      "title": "Reason"
+    }
+  },
+  "required": [
+    "thread_id",
+    "step",
+    "message"
+  ],
+  "title": "AgentReply",
+  "type": "object"
+}
