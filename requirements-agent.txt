@@ -8,3 +8,5 @@ pandas
 scikit-learn
 joblib
 matplotlib                 # 평가 그래프
+fastapi
+uvicorn[standard]
