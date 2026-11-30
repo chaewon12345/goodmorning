@@ -1,13 +1,13 @@
 pydantic>=2
 langgraph>=1.0
-langgraph-checkpoint-sqlite>=2.0
+langgraph-checkpoint-postgres
 langchain>=1.0
-langchain-google-genai     # 제미나이 (OpenAI면 langchain-openai)
+langchain-google-genai
 python-dotenv
 pandas
 scikit-learn
 joblib
-matplotlib                 # 평가 그래프
+matplotlib
 fastapi
 uvicorn[standard]
 psycopg[binary]>=3.2
