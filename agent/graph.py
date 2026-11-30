@@ -9,20 +9,16 @@ interrupt 지점에서 그래프가 멈추고, 사용자의 답이 오면 SQLite
 from __future__ import annotations
 
 import os
-import sqlite3
+
 from functools import lru_cache
-from pathlib import Path
+
 from typing import Any, TypedDict
 
-from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 
 from contracts import OrderPlan
 from agent import llm, store, tools
-
-DB_PATH = Path(os.getenv("AGENT_DB", Path(__file__).resolve().parents[1] / "agent.db"))
-
 
 class MorningState(TypedDict, total=False):
     user_id: str
@@ -131,5 +127,18 @@ def build(checkpointer) -> Any:
 
 @lru_cache
 def get_graph():
-    saver = SqliteSaver(sqlite3.connect(DB_PATH, check_same_thread=False))
+    db_uri = os.getenv("DATABASE_URL")
+
+    if not db_uri:
+        raise RuntimeError("DATABASE_URL 환경 변수가 설정되지 않았습니다.")
+
+    conn = psycopg.connect(
+        db_uri,
+        autocommit=True,
+        row_factory=dict_row,
+    )
+
+    saver = PostgresSaver(conn)
+    saver.setup()
+
     return build(saver), saver
