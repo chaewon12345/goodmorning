@@ -1,9 +1,10 @@
 .env
+.env.*
+!.env.example
+
+.venv/
+node_modules/
 __pycache__/
 *.pyc
-*.db
-results/
-node_modules/
-.DS_Store
-.vscode/
-.venv/ml/models/
+.pytest_cache/
+runtime/
