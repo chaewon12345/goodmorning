@@ -10,3 +10,4 @@ joblib
 matplotlib                 # 평가 그래프
 fastapi
 uvicorn[standard]
+psycopg[binary]>=3.2
