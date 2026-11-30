@@ -9,14 +9,15 @@ interrupt 지점에서 그래프가 멈추고, 사용자의 답이 오면 SQLite
 from __future__ import annotations
 
 import os
-
+from langgraph.checkpoint.postgres import PostgresSaver
 from functools import lru_cache
 
 from typing import Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
-
+import psycopg
+from psycopg.rows import dict_row
 from contracts import OrderPlan
 from agent import llm, store, tools
 
