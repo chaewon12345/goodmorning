@@ -34,14 +34,14 @@ async function api<T>(path: string, options?: RequestInit): Promise<T> {
   return payload as T;
 }
 export const morningAPI = {
-  start: (user_id: string, date: string, woke_at: string) => api<AgentReply>("/morning/start", {
+  start: (user_id: string, date: string, woke_at: string) => api<AgentReply>("/api/start", {
     method: "POST", body: JSON.stringify({ user_id, date, woke_at }),
   }),
-  resume: (thread_id: string, answer: string, free_text?: string) => api<AgentReply>("/morning/resume", {
+  resume: (thread_id: string, answer: string, free_text?: string) => api<AgentReply>("/api/resume", {
     method: "POST", body: JSON.stringify({ thread_id, answer, free_text }),
   }),
-  getOrder: (order_id: string) => api<OrderPlan>(`/orders/${encodeURIComponent(order_id)}`),
-  delay: (order_id: string, notice_text: string) => api<AgentReply>("/demo/delay", {
+  getOrder: (order_id: string) => api<OrderPlan>(`/api/orders/${encodeURIComponent(order_id)}`),
+  delay: (order_id: string, notice_text: string) => api<AgentReply>("/api/on-delay", {
     method: "POST", body: JSON.stringify({ order_id, notice_text }),
   }),
 };

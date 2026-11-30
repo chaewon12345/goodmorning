@@ -149,3 +149,7 @@ def on_delay(order_id: str, notice_text: str) -> AgentReply:
     return AgentReply(thread_id=tid, step="replanned", order=new,
                       message=f"지하철이 {delay}분 정도 늦어지고 있어요. 픽업을 {_hm(new.pickup_at)}로 미뤄 뒀어요.",
                       reason="매장에도 제조 시작 시각을 바꿔 알렸어요.")
+
+
+def get_order(order_id: str) -> OrderPlan | None:
+    return _orders.get(order_id)

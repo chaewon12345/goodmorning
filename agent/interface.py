@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))  # 루트의 contracts.py
-from contracts import AgentReply  # noqa: E402
+from contracts import AgentReply, OrderPlan  # noqa: E402
 
 try:  # .env 의 OPENAI_API_KEY, AGENT_MODE 등을 환경변수로 불러오기
     from dotenv import load_dotenv
@@ -22,7 +22,7 @@ except ImportError:
 
 
 if os.getenv("AGENT_MODE", "graph").lower() == "stub":
-    from agent.interface_stub import on_delay, resume, start  # noqa: F401,E402
+    from agent.interface_stub import get_order, on_delay, resume, start  # noqa: F401,E402
 else:
     from langgraph.types import Command  # noqa: E402
 
@@ -49,6 +49,10 @@ else:
             return _to_reply(tid, graph.invoke({"user_id": user_id, "date": date, "woke_at": woke_at}, _cfg(tid)))
         except Exception as e:
             return _error(tid, e)
+
+    def get_order(order_id: str) -> OrderPlan | None:
+        found = store.get_order(order_id)
+        return found[0] if found else None
 
     def resume(thread_id: str, answer: str, free_text: str | None = None) -> AgentReply:
         graph, _ = get_graph()
